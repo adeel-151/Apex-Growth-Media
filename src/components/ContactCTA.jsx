@@ -2,62 +2,57 @@ import { useState } from 'react'
 import {
   AlertCircle,
   ArrowRight,
-  CalendarClock,
+  Calendar,
   Check,
   CheckCircle2,
   Clock,
   Copy,
   Globe,
   Mail,
-  Sparkles,
+  Video,
 } from 'lucide-react'
 import { BRAND, SERVICES } from '../data/services'
+import { BrandLogo } from './BrandLogo'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const TIMELINE_OPTIONS = [
-  { id: '1-2 Weeks', label: '1–2 Weeks (Sprint)' },
-  { id: '2-4 Weeks', label: '2–4 Weeks (Standard)' },
-  { id: '1+ Month', label: '1+ Month (Full Product)' },
-]
-
-const NEXT_STEPS = [
-  {
-    step: '01',
-    title: '24-Hour Brief Review',
-    detail: 'A creative & technical lead reviews your goals and constraints.',
-  },
-  {
-    step: '02',
-    title: 'Discovery Call & Scope',
-    detail: 'We align on milestones, deliverables, and exact service mix.',
-  },
-  {
-    step: '03',
-    title: 'Clear Proposal & Kickoff',
-    detail: 'You receive a structured roadmap and transparent sprint schedule.',
-  },
-]
+const TIMELINE_OPTIONS = ['1–2 Weeks', '2–4 Weeks', '1+ Month']
+const CALL_DAYS = ['Tomorrow', 'This Week', 'Next Week']
+const CALL_WINDOWS = ['Morning', 'Afternoon', 'Evening']
+const CALL_PLATFORMS = ['Google Meet', 'Zoom', 'WhatsApp']
 
 /**
  * Contact / CTA Section (#contact)
  *
- * Detailed editorial consultation desk featuring:
- *  - Section header matching Hero/Services/Process pill-badge design system
- *  - Left (#231F20): Direct contact utilities (one-click copy email, availability,
- *    "What Happens Next" roadmap, and live selected-brief preview)
- *  - Right (#E9E9E9): Interactive project brief builder with quick service pills,
- *    timeline selector, inline validation, and formatted mailto confirmation state
+ * Architectural two-column consultation experience:
+ *  - Left (#231F20): Live-updating perforated "Apex Studio Pass" reflecting the
+ *    client's active selections in real time, paired with copyable direct email
+ *    and SLA guarantees.
+ *  - Right (#E9E9E9): Clean dual-mode form ("Send Project Brief" or "Book 20-Min Call")
+ *    with minimalist architectural underline inputs, inline validation, and
+ *    formatted mailto confirmation handoff.
  */
 export function ContactCTA({ selectedService, onSelectService }) {
+  const [mode, setMode] = useState('brief') // 'brief' | 'call'
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [company, setCompany] = useState('')
-  const [timeline, setTimeline] = useState('2-4 Weeks')
+  const [timeline, setTimeline] = useState('2–4 Weeks')
+  const [callDay, setCallDay] = useState('This Week')
+  const [callWindow, setCallWindow] = useState('Afternoon')
+  const [callPlatform, setCallPlatform] = useState('Google Meet')
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState({})
   const [submittedData, setSubmittedData] = useState(null)
   const [copiedEmail, setCopiedEmail] = useState(false)
+
+  const activeServiceLabel =
+    selectedService || 'Full Package / All Services'
+
+  const isFormReady =
+    name.trim().length > 0 &&
+    EMAIL_REGEX.test(email.trim()) &&
+    (mode === 'call' || message.trim().length >= 10)
 
   const handleCopyEmail = async () => {
     try {
@@ -72,16 +67,16 @@ export function ContactCTA({ selectedService, onSelectService }) {
   const validateForm = () => {
     const nextErrors = {}
     if (!name.trim()) {
-      nextErrors.name = 'Please enter your full name.'
+      nextErrors.name = 'Please enter your name.'
     }
     if (!email.trim()) {
       nextErrors.email = 'Please enter your email address.'
     } else if (!EMAIL_REGEX.test(email.trim())) {
       nextErrors.email = 'Please enter a valid email address.'
     }
-    if (message.trim().length < 10) {
+    if (mode === 'brief' && message.trim().length < 10) {
       nextErrors.message =
-        'Please share at least 10 characters about your project goals.'
+        'Please share at least 10 characters about your project.'
     }
     return nextErrors
   }
@@ -96,11 +91,15 @@ export function ContactCTA({ selectedService, onSelectService }) {
 
     setErrors({})
     setSubmittedData({
+      mode,
       name: name.trim(),
       email: email.trim(),
       company: company.trim() || 'Independent / Brand Team',
-      service: selectedService || 'Full Package / Multiple Services',
+      service: activeServiceLabel,
       timeline,
+      callDay,
+      callWindow,
+      callPlatform,
       message: message.trim(),
     })
   }
@@ -109,7 +108,6 @@ export function ContactCTA({ selectedService, onSelectService }) {
     setName('')
     setEmail('')
     setCompany('')
-    setTimeline('2-4 Weeks')
     setMessage('')
     setErrors({})
     setSubmittedData(null)
@@ -117,271 +115,260 @@ export function ContactCTA({ selectedService, onSelectService }) {
 
   const buildMailtoHref = () => {
     if (!submittedData) return `mailto:${BRAND.email}`
+
+    if (submittedData.mode === 'call') {
+      const subject = encodeURIComponent(
+        `Discovery Call Request: ${submittedData.service} — ${submittedData.name}`,
+      )
+      const body = encodeURIComponent(
+        `Name: ${submittedData.name}\nEmail: ${submittedData.email}\nService Focus: ${submittedData.service}\nPreferred Day: ${submittedData.callDay}\nTime Window: ${submittedData.callWindow}\nPlatform: ${submittedData.callPlatform}\n\nNotes:\n${submittedData.message || 'Looking forward to discussing our project.'}`,
+      )
+      return `mailto:${BRAND.email}?subject=${subject}&body=${body}`
+    }
+
     const subject = encodeURIComponent(
-      `Project Inquiry: ${submittedData.service} — ${submittedData.name}`,
+      `Project Brief: ${submittedData.service} — ${submittedData.name}`,
     )
     const body = encodeURIComponent(
-      `Name: ${submittedData.name}\nEmail: ${submittedData.email}\nCompany/Brand: ${submittedData.company}\nService: ${submittedData.service}\nTarget Timeline: ${submittedData.timeline}\n\nProject Details:\n${submittedData.message}`,
+      `Name: ${submittedData.name}\nEmail: ${submittedData.email}\nBrand/Company: ${submittedData.company}\nService Focus: ${submittedData.service}\nTarget Timeline: ${submittedData.timeline}\n\nProject Vision:\n${submittedData.message}`,
     )
     return `mailto:${BRAND.email}?subject=${subject}&body=${body}`
   }
-
-  const activeServiceLabel =
-    selectedService || 'Full Package / Multiple Services'
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden border-t border-brand-black/10 bg-brand-grey py-16 text-brand-black sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-brand-grey py-16 text-brand-black sm:py-20 lg:py-24"
     >
-      {/* Subtle radial depth wash matching Hero, Services & Process */}
+      {/* Subtle radial depth wash matching Hero & Services */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,transparent_38%,rgba(35,31,32,0.04)_100%)]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Section Header */}
+        {/* Top Editorial Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-brand-black/10 bg-brand-grey p-1 pr-3.5 shadow-[0_6px_18px_-8px_rgba(35,31,32,0.16)]">
               <span className="rounded-full bg-brand-teal px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-brand-black uppercase">
-                CTA
+                Contact
               </span>
               <span className="text-[11px] font-semibold tracking-[0.12em] text-brand-black/70 uppercase">
-                Start Your Project
+                Start a Conversation
               </span>
             </div>
 
             <h2
               id="contact-heading"
-              className="mt-4 font-display text-3xl leading-[1.08] font-medium tracking-[-0.035em] text-brand-black sm:text-4xl lg:text-[2.75rem]"
+              className="mt-4 font-display text-3xl leading-[1.06] font-medium tracking-[-0.035em] text-brand-black sm:text-4xl lg:text-5xl"
             >
-              Let’s Turn Your Vision Into{' '}
+              Have a Vision? Let’s Make It{' '}
               <span className="relative z-10 inline-block font-semibold">
-                Digital Impact
+                Digital.
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-1 -z-10 h-2.5 bg-brand-teal/65"
+                  className="absolute inset-x-0 bottom-1 -z-10 h-2.5 bg-brand-teal/65 sm:h-3"
                 />
               </span>
             </h2>
-
-            <p className="mt-3.5 text-sm leading-relaxed text-brand-black/75 sm:text-[15px]">
-              Configure your project brief below—select the discipline, target
-              timeline, and goals. We reply within 24 business hours.
-            </p>
           </div>
 
-          {/* Availability Status Pill */}
-          <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-brand-black/10 bg-brand-black px-4 py-2 text-xs font-medium text-brand-grey shadow-[0_12px_28px_-12px_rgba(35,31,32,0.28)] lg:self-auto">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-brand-teal"
-            />
-            <span>{BRAND.availability}</span>
-            <span className="text-brand-grey/40" aria-hidden="true">
-              •
-            </span>
-            <span className="text-brand-teal">{BRAND.responsePromise}</span>
-          </div>
+          <p className="max-w-md text-sm leading-relaxed text-brand-black/75 sm:text-[15px]">
+            Send a structured project brief or book a 20-minute discovery call—watch
+            your live studio pass update as you configure your goals.
+          </p>
         </div>
 
-        {/* Main Split Consultation Card */}
-        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-brand-black/15 shadow-[0_26px_64px_-20px_rgba(35,31,32,0.22)] lg:grid-cols-12">
-          {/* LEFT PANEL: Dark Consultation Desk & Live Brief Telemetry */}
-          <div className="flex flex-col justify-between bg-brand-black p-6 text-brand-grey sm:p-8 lg:col-span-5 lg:p-10">
-            <div>
-              <div className="flex items-center justify-between border-b border-brand-grey/15 pb-4">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-brand-teal uppercase">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  Consultation Desk
-                </span>
-                <span className="text-xs font-medium text-brand-grey/60">
-                  Direct Access
-                </span>
+        {/* Main Asymmetric Concierge Grid */}
+        <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* LEFT COLUMN: Live Perforated "Apex Studio Pass" (#231F20) */}
+          <aside
+            aria-label="Live studio project pass"
+            className="lg:col-span-5"
+          >
+            <div className="overflow-hidden rounded-3xl border border-brand-black bg-brand-black text-brand-grey shadow-[0_30px_70px_-20px_rgba(35,31,32,0.34)]">
+              {/* Pass Top Header */}
+              <div className="flex items-center justify-between border-b border-dashed border-brand-grey/20 px-6 py-5 sm:px-7">
+                <BrandLogo
+                  variant="dark"
+                  showWordmark={false}
+                  markClassName="h-7 w-auto"
+                />
+
+                <div className="text-right">
+                  <p className="text-[10px] font-bold tracking-[0.16em] text-brand-grey/55 uppercase">
+                    Apex Studio Pass
+                  </p>
+                  <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal">
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 rounded-full bg-brand-teal"
+                    />
+                    {submittedData
+                      ? 'CONFIRMED'
+                      : isFormReady
+                        ? 'READY TO SEND'
+                        : 'CONFIGURING'}
+                  </span>
+                </div>
               </div>
 
-              {/* Direct Email Card with Copy Utility */}
-              <div className="mt-6 rounded-2xl border border-brand-grey/15 bg-brand-grey/[0.04] p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-teal text-brand-black">
-                      <Mail className="h-5 w-5" aria-hidden="true" />
-                    </div>
+              {/* Pass Dynamic Live Preview Body */}
+              <div className="space-y-5 px-6 py-6 sm:px-7">
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.14em] text-brand-grey/50 uppercase">
+                    Prepared For
+                  </p>
+                  <p className="mt-1 truncate font-display text-xl font-semibold tracking-[-0.02em] text-brand-grey">
+                    {name.trim() || 'Your Name'}
+                  </p>
+                  <p className="mt-0.5 truncate text-xs text-brand-grey/65">
+                    {company.trim() || email.trim() || 'Brand or Startup Team'}
+                  </p>
+                </div>
+
+                {/* Live Service & Schedule Grid */}
+                <div className="grid grid-cols-2 gap-3 border-y border-brand-grey/15 py-4">
+                  <div>
+                    <p className="text-[10px] font-bold tracking-[0.14em] text-brand-grey/50 uppercase">
+                      Service Focus
+                    </p>
+                    <p className="mt-1 text-xs font-semibold text-brand-teal sm:text-sm">
+                      {activeServiceLabel}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] font-bold tracking-[0.14em] text-brand-grey/50 uppercase">
+                      {mode === 'call' ? 'Call Slot' : 'Target Timeline'}
+                    </p>
+                    <p className="mt-1 text-xs font-semibold text-brand-grey sm:text-sm">
+                      {mode === 'call'
+                        ? `${callDay} • ${callWindow}`
+                        : timeline}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Direct Contact Action Strip inside Pass */}
+                <div className="rounded-2xl border border-brand-grey/15 bg-brand-grey/[0.04] p-4">
+                  <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[11px] font-semibold tracking-wider text-brand-teal uppercase">
-                        Direct Email
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-brand-teal uppercase">
+                        Direct Email Desk
                       </p>
                       <a
                         href={`mailto:${BRAND.email}`}
-                        className="block truncate text-sm font-semibold text-brand-grey underline decoration-brand-grey/30 underline-offset-4 transition-colors hover:text-brand-teal hover:decoration-brand-teal"
+                        className="mt-0.5 block truncate text-sm font-medium text-brand-grey underline decoration-brand-grey/30 underline-offset-4 hover:text-brand-teal hover:decoration-brand-teal"
                       >
                         {BRAND.email}
                       </a>
                     </div>
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-brand-grey/20 bg-brand-grey/[0.06] px-3 py-1.5 text-xs font-medium text-brand-grey transition-colors hover:border-brand-teal hover:text-brand-teal"
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check
-                          className="h-3.5 w-3.5 text-brand-teal"
-                          aria-hidden="true"
-                        />
-                        <span className="text-brand-teal">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Studio Availability & Global Coverage Mini-Grid */}
-              <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                <div className="flex items-center gap-3 rounded-xl border border-brand-grey/15 bg-brand-grey/[0.03] p-3.5">
-                  <Clock
-                    className="h-4 w-4 shrink-0 text-brand-teal"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-wider text-brand-grey/55 uppercase">
-                      Response SLA
-                    </p>
-                    <p className="text-xs font-semibold text-brand-grey">
-                      Within 24 Hours
-                    </p>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-label="Copy email address"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-grey/10 px-3.5 py-1.5 text-xs font-medium text-brand-grey transition-colors hover:bg-brand-teal hover:text-brand-black"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-xl border border-brand-grey/15 bg-brand-grey/[0.03] p-3.5">
-                  <Globe
-                    className="h-4 w-4 shrink-0 text-brand-teal"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-wider text-brand-grey/55 uppercase">
-                      Coverage
-                    </p>
-                    <p className="text-xs font-semibold text-brand-grey">
-                      Remote &amp; Worldwide
-                    </p>
-                  </div>
+                {/* Footer Guarantees */}
+                <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] font-medium text-brand-grey/65">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock
+                      className="h-3.5 w-3.5 text-brand-teal"
+                      aria-hidden="true"
+                    />
+                    {BRAND.responsePromise}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Globe
+                      className="h-3.5 w-3.5 text-brand-teal"
+                      aria-hidden="true"
+                    />
+                    Remote Worldwide
+                  </span>
                 </div>
-              </div>
-
-              {/* What Happens Next Steps */}
-              <div className="mt-7">
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-brand-grey/55 uppercase">
-                  What Happens Next
-                </p>
-                <ol className="mt-3.5 space-y-3">
-                  {NEXT_STEPS.map((item) => (
-                    <li key={item.step} className="flex items-start gap-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-teal/20 text-[11px] font-bold text-brand-teal">
-                        {item.step}
-                      </span>
-                      <div>
-                        <p className="text-xs font-semibold text-brand-grey">
-                          {item.title}
-                        </p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-brand-grey/65">
-                          {item.detail}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
               </div>
             </div>
+          </aside>
 
-            {/* Live Brief Summary Card */}
-            <div className="mt-8 rounded-2xl border border-brand-teal/35 bg-brand-teal/10 p-4">
-              <p className="text-[10px] font-bold tracking-[0.14em] text-brand-teal uppercase">
-                Live Selection Summary
-              </p>
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-medium text-brand-grey/80">
-                  Focus:{' '}
-                  <strong className="font-semibold text-brand-grey">
-                    {activeServiceLabel}
-                  </strong>
-                </span>
-                <span className="rounded-full bg-brand-black px-2.5 py-0.5 text-[11px] font-semibold text-brand-teal">
-                  {timeline}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT PANEL: Light Grey Interactive Project Brief Builder */}
-          <div className="bg-brand-grey p-6 text-brand-black sm:p-8 lg:col-span-7 lg:p-10">
+          {/* RIGHT COLUMN: Clean Architectural Dual-Mode Form */}
+          <div className="rounded-3xl border border-brand-black/10 bg-brand-grey p-6 shadow-[0_24px_60px_-20px_rgba(35,31,32,0.16)] sm:p-8 lg:col-span-7 lg:p-10">
             {submittedData ? (
               <div
                 role="status"
                 aria-live="polite"
-                className="flex h-full flex-col justify-center rounded-2xl border border-brand-black/15 bg-brand-black/[0.03] p-6 sm:p-8"
+                className="flex flex-col justify-center py-4"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-teal text-brand-black">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
 
-                <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-0.02em] text-brand-black">
-                  Brief Ready, {submittedData.name}!
+                <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-0.02em] text-brand-black sm:text-3xl">
+                  {submittedData.mode === 'call'
+                    ? `Call Request Ready, ${submittedData.name}!`
+                    : `Project Brief Ready, ${submittedData.name}!`}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-black/75">
-                  Your inquiry for{' '}
-                  <span className="font-semibold text-brand-black underline decoration-brand-teal decoration-2 underline-offset-4">
-                    {submittedData.service}
-                  </span>{' '}
-                  is formatted and ready. Click below to launch it in your email
-                  client or adjust your brief.
+
+                <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-brand-black/75">
+                  {submittedData.mode === 'call'
+                    ? `We formatted your 20-minute ${submittedData.callPlatform} consultation request for ${submittedData.callDay} (${submittedData.callWindow}) regarding ${submittedData.service}.`
+                    : `We formatted your ${submittedData.timeline} inquiry for ${submittedData.service}. Launch it directly in your email app below to send.`}
                 </p>
 
-                <dl className="mt-6 grid grid-cols-1 gap-3 rounded-xl border border-brand-black/10 bg-brand-grey p-4 text-xs sm:grid-cols-2">
+                <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-brand-black/10 py-5 text-xs sm:grid-cols-3">
                   <div>
                     <dt className="font-semibold tracking-wider text-brand-black/55 uppercase">
-                      Contact Email
+                      Reply Email
                     </dt>
-                    <dd className="mt-0.5 font-semibold text-brand-black">
+                    <dd className="mt-1 font-semibold text-brand-black">
                       {submittedData.email}
                     </dd>
                   </div>
                   <div>
                     <dt className="font-semibold tracking-wider text-brand-black/55 uppercase">
-                      Target Timeline
+                      Service
                     </dt>
-                    <dd className="mt-0.5 font-semibold text-brand-black">
-                      {submittedData.timeline}
+                    <dd className="mt-1 font-semibold text-brand-black">
+                      {submittedData.service}
                     </dd>
                   </div>
-                  <div className="sm:col-span-2">
+                  <div>
                     <dt className="font-semibold tracking-wider text-brand-black/55 uppercase">
-                      Project Brief
+                      {submittedData.mode === 'call' ? 'Slot' : 'Timeline'}
                     </dt>
-                    <dd className="mt-1 leading-relaxed text-brand-black/80">
-                      {submittedData.message}
+                    <dd className="mt-1 font-semibold text-brand-black">
+                      {submittedData.mode === 'call'
+                        ? `${submittedData.callDay} • ${submittedData.callWindow}`
+                        : submittedData.timeline}
                     </dd>
                   </div>
                 </dl>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
                   <a
                     href={buildMailtoHref()}
-                    className="group inline-flex items-center gap-3 rounded-full bg-brand-black py-1.5 pr-1.5 pl-6 text-sm font-medium text-brand-grey shadow-[0_12px_24px_-10px_rgba(35,31,32,0.4)] transition-all duration-200 hover:-translate-y-0.5"
+                    className="group inline-flex items-center gap-3.5 rounded-full bg-brand-black py-1.5 pr-1.5 pl-6 text-sm font-medium text-brand-grey shadow-[0_14px_28px_-10px_rgba(35,31,32,0.42)] transition-all duration-200 hover:-translate-y-0.5"
                   >
-                    <span>Open in Email App</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-teal text-brand-black transition-transform group-hover:translate-x-0.5">
+                    <span>Send via Email App</span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-teal text-brand-black transition-transform group-hover:translate-x-0.5">
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </a>
@@ -391,90 +378,71 @@ export function ContactCTA({ selectedService, onSelectService }) {
                     onClick={handleReset}
                     className="rounded-full border border-brand-black/20 px-5 py-2.5 text-sm font-medium text-brand-black transition-colors hover:border-brand-black hover:bg-brand-black hover:text-brand-grey"
                   >
-                    Edit or Send Another
+                    Create Another
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                <div className="border-b border-brand-black/10 pb-4">
-                  <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-brand-black sm:text-2xl">
-                    Project Inquiry Form
-                  </h3>
-                  <p className="mt-1 text-xs text-brand-black/65 sm:text-sm">
-                    Pick a service, select a timeframe, and share a quick overview.
-                  </p>
-                </div>
-
-                {/* Quick Service Pills Selector */}
-                <div>
-                  <label
-                    htmlFor="contact-service"
-                    className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase"
+                {/* Mode Toggle Pill: Brief vs Discovery Call */}
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-black/10 pb-5">
+                  <div
+                    role="tablist"
+                    aria-label="Contact preference"
+                    className="inline-flex rounded-full border border-brand-black/15 bg-brand-black/[0.03] p-1"
                   >
-                    Select Service Focus
-                  </label>
-
-                  <div className="mt-2.5 flex flex-wrap gap-2">
                     <button
                       type="button"
-                      onClick={() => onSelectService('')}
-                      aria-pressed={selectedService === ''}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
-                        selectedService === ''
+                      role="tab"
+                      aria-selected={mode === 'brief'}
+                      onClick={() => {
+                        setMode('brief')
+                        setErrors({})
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                        mode === 'brief'
                           ? 'bg-brand-black text-brand-grey shadow-sm'
-                          : 'border border-brand-black/15 bg-brand-grey text-brand-black/75 hover:border-brand-teal hover:text-brand-black'
+                          : 'text-brand-black/65 hover:text-brand-black'
                       }`}
                     >
-                      Full Package
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Send Brief</span>
                     </button>
 
-                    {SERVICES.map((service) => {
-                      const isSelected = selectedService === service.title
-                      return (
-                        <button
-                          key={service.id}
-                          type="button"
-                          onClick={() => onSelectService(service.title)}
-                          aria-pressed={isSelected}
-                          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
-                            isSelected
-                              ? 'bg-brand-teal font-semibold text-brand-black shadow-sm'
-                              : 'border border-brand-black/15 bg-brand-grey text-brand-black/75 hover:border-brand-teal hover:text-brand-black'
-                          }`}
-                        >
-                          {service.title}
-                        </button>
-                      )
-                    })}
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mode === 'call'}
+                      onClick={() => {
+                        setMode('call')
+                        setErrors({})
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                        mode === 'call'
+                          ? 'bg-brand-black text-brand-grey shadow-sm'
+                          : 'text-brand-black/65 hover:text-brand-black'
+                      }`}
+                    >
+                      <Video className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Book 20-Min Call</span>
+                    </button>
                   </div>
 
-                  {/* Accessible Select Synced with Pills */}
-                  <select
-                    id="contact-service"
-                    name="service"
-                    value={selectedService}
-                    onChange={(event) => onSelectService(event.target.value)}
-                    className="sr-only"
-                    aria-label="Service needed"
-                  >
-                    <option value="">Full Package / Multiple Services</option>
-                    {SERVICES.map((service) => (
-                      <option key={service.id} value={service.title}>
-                        {service.title}
-                      </option>
-                    ))}
-                  </select>
+                  <span className="text-xs font-medium text-brand-black/55">
+                    {mode === 'call'
+                      ? 'Free consultation call'
+                      : 'Zero-obligation scope'}
+                  </span>
                 </div>
 
-                {/* Name, Email & Company Inputs */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {/* Row 1: Name & Email (Architectural Underline Inputs) */}
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/80 uppercase"
+                      className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase"
                     >
-                      Full Name <span aria-hidden="true">*</span>
+                      01 / Full Name *
                     </label>
                     <input
                       id="contact-name"
@@ -491,9 +459,9 @@ export function ContactCTA({ selectedService, onSelectService }) {
                       placeholder="Alex Morgan"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'error-name' : undefined}
-                      className={`mt-2 w-full rounded-xl border bg-brand-black/[0.03] px-4 py-3 text-sm text-brand-black placeholder:text-brand-black/40 focus:bg-brand-grey focus:outline-none ${
+                      className={`mt-1.5 w-full border-b-2 bg-transparent py-2.5 text-sm font-medium text-brand-black placeholder:text-brand-black/35 focus:outline-none ${
                         errors.name
-                          ? 'border-brand-black ring-2 ring-brand-teal'
+                          ? 'border-brand-black'
                           : 'border-brand-black/15 focus:border-brand-teal'
                       }`}
                     />
@@ -503,10 +471,7 @@ export function ContactCTA({ selectedService, onSelectService }) {
                         role="alert"
                         className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-brand-black"
                       >
-                        <AlertCircle
-                          className="h-3.5 w-3.5 shrink-0 text-brand-black"
-                          aria-hidden="true"
-                        />
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         {errors.name}
                       </p>
                     )}
@@ -515,9 +480,9 @@ export function ContactCTA({ selectedService, onSelectService }) {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/80 uppercase"
+                      className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase"
                     >
-                      Email Address <span aria-hidden="true">*</span>
+                      02 / Email Address *
                     </label>
                     <input
                       id="contact-email"
@@ -534,9 +499,9 @@ export function ContactCTA({ selectedService, onSelectService }) {
                       placeholder="you@company.com"
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'error-email' : undefined}
-                      className={`mt-2 w-full rounded-xl border bg-brand-black/[0.03] px-4 py-3 text-sm text-brand-black placeholder:text-brand-black/40 focus:bg-brand-grey focus:outline-none ${
+                      className={`mt-1.5 w-full border-b-2 bg-transparent py-2.5 text-sm font-medium text-brand-black placeholder:text-brand-black/35 focus:outline-none ${
                         errors.email
-                          ? 'border-brand-black ring-2 ring-brand-teal'
+                          ? 'border-brand-black'
                           : 'border-brand-black/15 focus:border-brand-teal'
                       }`}
                     />
@@ -546,25 +511,45 @@ export function ContactCTA({ selectedService, onSelectService }) {
                         role="alert"
                         className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-brand-black"
                       >
-                        <AlertCircle
-                          className="h-3.5 w-3.5 shrink-0 text-brand-black"
-                          aria-hidden="true"
-                        />
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         {errors.email}
                       </p>
                     )}
                   </div>
                 </div>
 
-                {/* Company & Target Timeline Row */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {/* Row 2: Service Focus Select & Brand/Company */}
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="contact-service"
+                      className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase"
+                    >
+                      03 / Service Interest
+                    </label>
+                    <select
+                      id="contact-service"
+                      name="service"
+                      value={selectedService}
+                      onChange={(event) => onSelectService(event.target.value)}
+                      className="mt-1.5 w-full border-b-2 border-brand-black/15 bg-brand-grey py-2.5 text-sm font-medium text-brand-black focus:border-brand-teal focus:outline-none"
+                    >
+                      <option value="">Full Package / All Services</option>
+                      {SERVICES.map((service) => (
+                        <option key={service.id} value={service.title}>
+                          {service.number} — {service.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
                   <div>
                     <label
                       htmlFor="contact-company"
-                      className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/80 uppercase"
+                      className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase"
                     >
-                      Company / Brand{' '}
-                      <span className="font-normal text-brand-black/50 normal-case">
+                      04 / Brand or Company{' '}
+                      <span className="font-normal text-brand-black/45 normal-case">
                         (Optional)
                       </span>
                     </label>
@@ -575,50 +560,128 @@ export function ContactCTA({ selectedService, onSelectService }) {
                       autoComplete="organization"
                       value={company}
                       onChange={(event) => setCompany(event.target.value)}
-                      placeholder="Your brand or startup"
-                      className="mt-2 w-full rounded-xl border border-brand-black/15 bg-brand-black/[0.03] px-4 py-3 text-sm text-brand-black placeholder:text-brand-black/40 focus:border-brand-teal focus:bg-brand-grey focus:outline-none"
+                      placeholder="Your brand name"
+                      className="mt-1.5 w-full border-b-2 border-brand-black/15 bg-transparent py-2.5 text-sm font-medium text-brand-black placeholder:text-brand-black/35 focus:border-brand-teal focus:outline-none"
                     />
                   </div>
+                </div>
 
+                {/* Conditional Mode Controls: Timeline vs Call Slot */}
+                {mode === 'brief' ? (
                   <div>
-                    <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-brand-black/80 uppercase">
-                      <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-                      Target Timeline
+                    <span className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase">
+                      05 / Target Delivery Window
                     </span>
                     <div
                       role="group"
-                      aria-label="Target project timeline"
-                      className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl border border-brand-black/15 bg-brand-black/[0.03] p-1"
+                      aria-label="Target delivery window"
+                      className="mt-2.5 flex flex-wrap gap-2"
                     >
                       {TIMELINE_OPTIONS.map((option) => {
-                        const isSelected = timeline === option.id
+                        const isSelected = timeline === option
                         return (
                           <button
-                            key={option.id}
+                            key={option}
                             type="button"
-                            onClick={() => setTimeline(option.id)}
+                            onClick={() => setTimeline(option)}
                             aria-pressed={isSelected}
-                            className={`rounded-lg px-2 py-2 text-[11px] font-semibold transition-all ${
+                            className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                               isSelected
-                                ? 'bg-brand-black text-brand-teal shadow-sm'
-                                : 'text-brand-black/70 hover:text-brand-black'
+                                ? 'bg-brand-teal text-brand-black shadow-sm'
+                                : 'border border-brand-black/15 text-brand-black/70 hover:border-brand-black hover:text-brand-black'
                             }`}
                           >
-                            {option.id}
+                            {option}
                           </button>
                         )
                       })}
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                    <div>
+                      <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        Preferred Day
+                      </span>
+                      <div className="mt-2 flex flex-col gap-1.5">
+                        {CALL_DAYS.map((day) => (
+                          <button
+                            key={day}
+                            type="button"
+                            onClick={() => setCallDay(day)}
+                            aria-pressed={callDay === day}
+                            className={`rounded-xl px-3 py-2 text-left text-xs font-semibold transition-all ${
+                              callDay === day
+                                ? 'bg-brand-teal text-brand-black'
+                                : 'border border-brand-black/15 text-brand-black/75 hover:border-brand-black'
+                            }`}
+                          >
+                            {day}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-                {/* Project Brief Textarea */}
+                    <div>
+                      <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase">
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        Time Window
+                      </span>
+                      <div className="mt-2 flex flex-col gap-1.5">
+                        {CALL_WINDOWS.map((slot) => (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => setCallWindow(slot)}
+                            aria-pressed={callWindow === slot}
+                            className={`rounded-xl px-3 py-2 text-left text-xs font-semibold transition-all ${
+                              callWindow === slot
+                                ? 'bg-brand-teal text-brand-black'
+                                : 'border border-brand-black/15 text-brand-black/75 hover:border-brand-black'
+                            }`}
+                          >
+                            {slot}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase">
+                        <Video className="h-3.5 w-3.5" aria-hidden="true" />
+                        Call Platform
+                      </span>
+                      <div className="mt-2 flex flex-col gap-1.5">
+                        {CALL_PLATFORMS.map((platform) => (
+                          <button
+                            key={platform}
+                            type="button"
+                            onClick={() => setCallPlatform(platform)}
+                            aria-pressed={callPlatform === platform}
+                            className={`rounded-xl px-3 py-2 text-left text-xs font-semibold transition-all ${
+                              callPlatform === platform
+                                ? 'bg-brand-teal text-brand-black'
+                                : 'border border-brand-black/15 text-brand-black/75 hover:border-brand-black'
+                            }`}
+                          >
+                            {platform}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Brief / Notes Textarea */}
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/80 uppercase"
+                    className="block text-[11px] font-bold tracking-[0.12em] text-brand-black/75 uppercase"
                   >
-                    Project Details <span aria-hidden="true">*</span>
+                    {mode === 'call'
+                      ? '06 / Agenda Notes (Optional)'
+                      : '06 / Project Vision & Goals *'}
                   </label>
                   <textarea
                     id="contact-message"
@@ -631,14 +694,18 @@ export function ContactCTA({ selectedService, onSelectService }) {
                         setErrors((prev) => ({ ...prev, message: undefined }))
                       }
                     }}
-                    placeholder="Share your project vision, target audience, or key deliverables..."
+                    placeholder={
+                      mode === 'call'
+                        ? 'Any links or quick context you want us to review before the call...'
+                        : 'Share what you are building, target audience, or deliverables needed...'
+                    }
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={
                       errors.message ? 'error-message' : undefined
                     }
-                    className={`mt-2 w-full resize-y rounded-xl border bg-brand-black/[0.03] px-4 py-3 text-sm text-brand-black placeholder:text-brand-black/40 focus:bg-brand-grey focus:outline-none ${
+                    className={`mt-1.5 w-full resize-y border-b-2 bg-transparent py-2.5 text-sm font-medium text-brand-black placeholder:text-brand-black/35 focus:outline-none ${
                       errors.message
-                        ? 'border-brand-black ring-2 ring-brand-teal'
+                        ? 'border-brand-black'
                         : 'border-brand-black/15 focus:border-brand-teal'
                     }`}
                   />
@@ -648,27 +715,28 @@ export function ContactCTA({ selectedService, onSelectService }) {
                       role="alert"
                       className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-brand-black"
                     >
-                      <AlertCircle
-                        className="h-3.5 w-3.5 shrink-0 text-brand-black"
-                        aria-hidden="true"
-                      />
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       {errors.message}
                     </p>
                   )}
                 </div>
 
-                {/* Capsule Submit Row */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <p className="text-xs text-brand-black/60">
-                    Protected scope • Zero commitment inquiry
+                {/* Submit Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <p className="text-xs font-medium text-brand-black/55">
+                    {BRAND.tagline}
                   </p>
 
                   <button
                     type="submit"
-                    className="group inline-flex items-center gap-3.5 rounded-full bg-brand-black py-1.5 pr-1.5 pl-6 text-sm font-medium text-brand-grey shadow-[0_14px_28px_-10px_rgba(35,31,32,0.4)] transition-all duration-200 hover:-translate-y-0.5"
+                    className="group inline-flex items-center gap-3.5 rounded-full bg-brand-black py-1.5 pr-1.5 pl-6 text-sm font-medium text-brand-grey shadow-[0_14px_28px_-10px_rgba(35,31,32,0.42)] transition-all duration-200 hover:-translate-y-0.5"
                   >
-                    <span>Send Project Inquiry</span>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-teal text-brand-black transition-transform duration-200 group-hover:translate-x-0.5">
+                    <span>
+                      {mode === 'call'
+                        ? 'Request Discovery Call'
+                        : 'Prepare Project Brief'}
+                    </span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-teal text-brand-black transition-transform group-hover:translate-x-0.5">
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </button>
