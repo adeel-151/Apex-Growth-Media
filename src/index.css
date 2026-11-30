@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Apex Growth Media — Brand Design Tokens & Global Styles
+   Strictly restricted to the three official brand colours:
+     - Teal:       #37AB9C
+     - Black:      #231F20
+     - Light Grey: #E9E9E9
+   ========================================================================== */
+@theme {
+  --color-brand-teal: #37AB9C;
+  --color-brand-black: #231F20;
+  --color-brand-grey: #E9E9E9;
+
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  /* Smooth section scrolling with sticky-navbar offset compensation */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: #E9E9E9;
+    color: #231F20;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: #E9E9E9;
+    color: #231F20;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: #37AB9C;
+    color: #231F20;
+  }
+
+  :focus-visible {
+    outline: 2px solid #37AB9C;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural grid texture using brand black at very low opacity */
+.bg-apex-grid {
+  background-image:
+    linear-gradient(to right, rgba(35, 31, 32, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 31, 32, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle dark-surface grid for high-contrast sections */
+.bg-apex-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(233, 233, 233, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(233, 233, 233, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

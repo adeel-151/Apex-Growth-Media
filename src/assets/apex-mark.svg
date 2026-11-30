@@ -1,0 +1,23 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 229.39 199.35"
+  fill="none"
+  role="img"
+  aria-label="Apex Growth Media logo mark"
+>
+  <!-- Outer Teal Chevron (#37AB9C) extracted from logo.pdf -->
+  <path
+    d="M 206.47 159.47 L 183.48 159.47 L 114.72 39.87 L 45.92 159.47 L 22.92 159.47 L 114.70 0.00 Z"
+    fill="#37AB9C"
+  />
+  <!-- Inner Black Right Peak & Base (#231F20) extracted from logo.pdf -->
+  <path
+    d="M 229.39 199.35 L 160.40 199.35 L 103.20 99.83 L 114.70 79.82 L 171.95 179.41 L 217.93 179.41 Z"
+    fill="#231F20"
+  />
+  <!-- Inner Black Left Wing & Base (#231F20) extracted from logo.pdf -->
+  <path
+    d="M 68.99 199.34 L 0.00 199.34 L 11.46 179.40 L 57.45 179.40 L 91.70 119.83 L 103.20 139.82 Z"
+    fill="#231F20"
+  />
+</svg>
