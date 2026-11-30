@@ -3,15 +3,14 @@ import {
   Code2,
   Film,
   Layers,
-  Megaphone,
   Palette,
-  Smartphone,
   Star,
   TrendingUp,
 } from 'lucide-react'
 import heroPortrait from '../assets/hero-centerpiece.jpg'
 import { BRAND } from '../data/services'
 import { BrandLogo } from './BrandLogo'
+import { CapabilitiesMarquee } from './CapabilitiesMarquee'
 
 const STUDIO_STREAM = [
   { label: 'Graphic Designing & Video Editing', active: true, opacity: 'text-brand-black/90' },
@@ -19,29 +18,6 @@ const STUDIO_STREAM = [
   { label: 'UI/UX Designing Systems', active: false, opacity: 'text-brand-black/55' },
   { label: 'Web & App Development', active: false, opacity: 'text-brand-black/40' },
   { label: 'End-to-End Software Testing', active: false, opacity: 'text-brand-black/28' },
-]
-
-const HERO_PILLARS = [
-  {
-    title: 'Graphic & Video',
-    category: 'creative',
-    icon: Palette,
-  },
-  {
-    title: 'Marketing & SEO',
-    category: 'creative',
-    icon: Megaphone,
-  },
-  {
-    title: 'UI/UX & Web Dev',
-    category: 'engineering',
-    icon: Code2,
-  },
-  {
-    title: 'Apps & Testing',
-    category: 'engineering',
-    icon: Smartphone,
-  },
 ]
 
 const BADGE_ICONS = [
@@ -60,22 +36,14 @@ const BADGE_ICONS = [
  *  - Center: Monochrome-and-teal studio portrait seamlessly blended into #E9E9E9.
  *  - Right: Floating studio activity card with progressive service list,
  *    core metrics card, and editorial positioning statement.
- *  - Bottom: Centered capability strip linking directly into filtered Services.
+ *  - Bottom: Scroll-reactive double marquee (Left -> Right & Right -> Left).
  */
 export function Hero({ onExploreCategory }) {
-  const handlePillarJump = (categoryId) => {
-    onExploreCategory(categoryId)
-    const servicesEl = document.getElementById('services')
-    if (servicesEl) {
-      servicesEl.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-brand-grey pt-4 pb-10 sm:pt-6 sm:pb-12 lg:pt-5 lg:pb-10"
+      className="relative overflow-hidden bg-brand-grey pt-4 pb-8 sm:pt-6 sm:pb-10 lg:pt-5 lg:pb-8"
     >
       {/* Ultra-subtle radial depth wash using only brand black at very low opacity */}
       <div
@@ -274,33 +242,11 @@ export function Hero({ onExploreCategory }) {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Capability Strip (mirrors bottom trusted-cards row) */}
-        <div className="mt-6 border-t border-brand-black/10 pt-5 lg:mt-6">
-          <p className="text-center text-[11px] font-semibold tracking-[0.14em] text-brand-black/55 uppercase">
-            End-to-End Digital Capabilities
-          </p>
-
-          <div className="mx-auto mt-3 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            {HERO_PILLARS.map((pillar) => {
-              const Icon = pillar.icon
-              return (
-                <button
-                  key={pillar.title}
-                  type="button"
-                  onClick={() => handlePillarJump(pillar.category)}
-                  className="group flex items-center justify-center gap-2.5 rounded-xl border border-brand-black/10 bg-brand-grey px-4 py-2.5 text-xs font-semibold text-brand-black/80 shadow-[0_8px_22px_-12px_rgba(35,31,32,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-teal hover:text-brand-black sm:text-sm"
-                >
-                  <Icon
-                    className="h-4 w-4 shrink-0 text-brand-black/70 transition-colors group-hover:text-brand-teal"
-                    aria-hidden="true"
-                  />
-                  <span>{pillar.title}</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
+      {/* Full-Width Scroll-Reactive Double Marquee */}
+      <div className="relative mx-auto max-w-[1600px] px-0 sm:px-4">
+        <CapabilitiesMarquee onExploreCategory={onExploreCategory} />
       </div>
     </section>
   )
