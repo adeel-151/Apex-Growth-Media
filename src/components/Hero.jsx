@@ -10,7 +10,6 @@ import {
 import heroPortrait from '../assets/hero-centerpiece.jpg'
 import { BRAND } from '../data/services'
 import { BrandLogo } from './BrandLogo'
-import { CapabilitiesMarquee } from './CapabilitiesMarquee'
 
 const STUDIO_STREAM = [
   { label: 'Graphic Designing & Video Editing', active: true, opacity: 'text-brand-black/90' },
@@ -36,14 +35,13 @@ const BADGE_ICONS = [
  *  - Center: Monochrome-and-teal studio portrait seamlessly blended into #E9E9E9.
  *  - Right: Floating studio activity card with progressive service list,
  *    core metrics card, and editorial positioning statement.
- *  - Bottom: Scroll-reactive double marquee (Left -> Right & Right -> Left).
  */
-export function Hero({ onExploreCategory }) {
+export function Hero() {
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-brand-grey pt-4 pb-8 sm:pt-6 sm:pb-10 lg:pt-5 lg:pb-8"
+      className="relative overflow-hidden bg-brand-grey py-10 sm:py-14 lg:flex lg:min-h-[calc(100svh-3.75rem)] lg:items-center lg:py-12"
     >
       {/* Ultra-subtle radial depth wash using only brand black at very low opacity */}
       <div
@@ -51,9 +49,9 @@ export function Hero({ onExploreCategory }) {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,transparent_35%,rgba(35,31,32,0.045)_100%)]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Main 3-Column Editorial Hero Grid */}
-        <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-6">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
           {/* LEFT COLUMN: Pill Eyebrow, Tagline H1, Capsule CTA, Proof Row */}
           <div className="relative z-10 lg:col-span-4">
             {/* Two-part Brand Pill Tag */}
@@ -68,7 +66,7 @@ export function Hero({ onExploreCategory }) {
 
             <h1
               id="hero-heading"
-              className="mt-4 font-display text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-brand-black sm:text-5xl xl:text-[3.2rem]"
+              className="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-brand-black sm:text-5xl xl:text-[3.35rem]"
             >
               Where Vision Becomes{' '}
               <span className="relative z-10 inline-block font-semibold">
@@ -86,7 +84,7 @@ export function Hero({ onExploreCategory }) {
             </p>
 
             {/* Primary Dual-Tone Capsule CTA + Secondary Link */}
-            <div className="mt-5 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
                 className="group inline-flex items-center gap-3.5 rounded-full bg-brand-black py-1.5 pr-1.5 pl-6 text-sm font-medium text-brand-grey shadow-[0_14px_28px_-10px_rgba(35,31,32,0.42)] transition-all duration-200 hover:-translate-y-0.5"
@@ -106,7 +104,7 @@ export function Hero({ onExploreCategory }) {
             </div>
 
             {/* Bottom-Left Studio Proof Row */}
-            <div className="mt-6 flex items-center gap-3.5">
+            <div className="mt-8 flex items-center gap-3.5">
               <div className="flex -space-x-2.5" aria-hidden="true">
                 {BADGE_ICONS.map(({ Icon, bg }, index) => (
                   <span
@@ -144,13 +142,13 @@ export function Hero({ onExploreCategory }) {
             {/* Soft radial teal ambient glow behind the temple circuitry */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute h-56 w-56 rounded-full bg-brand-teal/15 blur-3xl"
+              className="pointer-events-none absolute h-64 w-64 rounded-full bg-brand-teal/15 blur-3xl"
             />
-            <div className="relative w-full max-w-[330px] sm:max-w-[370px] lg:max-w-[385px]">
+            <div className="relative w-full max-w-[350px] sm:max-w-[390px] lg:max-w-[420px]">
               <img
                 src={heroPortrait}
                 alt="Apex Growth Media creative and digital engineering visual"
-                className="mx-auto block h-[300px] w-full object-cover object-center brightness-[1.026] select-none sm:h-[340px] lg:h-[355px]"
+                className="mx-auto block h-[320px] w-full object-cover object-center brightness-[1.026] select-none sm:h-[370px] lg:h-[400px]"
                 style={{
                   maskImage:
                     'radial-gradient(ellipse 74% 78% at 50% 48%, #000 50%, transparent 92%)',
@@ -164,13 +162,13 @@ export function Hero({ onExploreCategory }) {
           {/* RIGHT COLUMN: Floating Status Card, Fading List, Metric Card & Statement */}
           <div className="relative z-10 flex flex-col lg:col-span-4 lg:pl-4">
             {/* Floating Studio Status Card */}
-            <div className="rounded-2xl border border-brand-black/10 bg-brand-grey p-3 shadow-[0_18px_40px_-14px_rgba(35,31,32,0.16)]">
+            <div className="rounded-2xl border border-brand-black/10 bg-brand-grey p-3.5 shadow-[0_18px_40px_-14px_rgba(35,31,32,0.16)]">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-black">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-black">
                   <BrandLogo
                     variant="dark"
                     showWordmark={false}
-                    markClassName="h-4.5 w-auto"
+                    markClassName="h-5 w-auto"
                   />
                 </div>
                 <div>
@@ -187,7 +185,7 @@ export function Hero({ onExploreCategory }) {
             {/* Progressive-Fade Service Checklist */}
             <ul
               aria-label="Studio workflow highlights"
-              className="mt-3 space-y-1.5 pl-2.5"
+              className="mt-4 space-y-2 pl-2.5"
             >
               {STUDIO_STREAM.map((item) => (
                 <li
@@ -206,7 +204,7 @@ export function Hero({ onExploreCategory }) {
             </ul>
 
             {/* Floating Core Capability Metric Card */}
-            <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-brand-black/10 bg-brand-grey px-5 py-3.5 shadow-[0_18px_40px_-14px_rgba(35,31,32,0.16)]">
+            <div className="mt-5 flex items-center justify-between gap-4 rounded-2xl border border-brand-black/10 bg-brand-grey px-5 py-4 shadow-[0_18px_40px_-14px_rgba(35,31,32,0.16)]">
               <div>
                 <p className="text-xs font-medium text-brand-black/65">
                   Delivery Focus
@@ -216,7 +214,7 @@ export function Hero({ onExploreCategory }) {
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-display text-2xl font-semibold tracking-tight text-brand-black">
+                <p className="font-display text-2xl font-semibold tracking-tight text-brand-black sm:text-[1.75rem]">
                   100%
                 </p>
                 <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-black/75">
@@ -230,23 +228,18 @@ export function Hero({ onExploreCategory }) {
             </div>
 
             {/* Editorial Closing Statement */}
-            <div className="mt-4">
-              <p className="font-display text-2xl leading-[1.12] font-medium tracking-[-0.03em] text-brand-black">
+            <div className="mt-6">
+              <p className="font-display text-2xl leading-[1.12] font-medium tracking-[-0.03em] text-brand-black sm:text-[1.75rem]">
                 Your Brand
                 <br />
                 Built for Growth.
               </p>
-              <p className="mt-1 text-xs font-medium text-brand-black/60">
+              <p className="mt-1.5 text-xs font-medium text-brand-black/60">
                 Design. Code. Strategy.
               </p>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Full-Width Scroll-Reactive Double Marquee */}
-      <div className="relative mx-auto max-w-[1600px] px-0 sm:px-4">
-        <CapabilitiesMarquee onExploreCategory={onExploreCategory} />
       </div>
     </section>
   )

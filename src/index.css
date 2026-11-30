@@ -112,23 +112,6 @@
   animation-play-state: paused;
 }
 
-.marquee-edge-fade {
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-ltr,
   .animate-marquee-rtl {

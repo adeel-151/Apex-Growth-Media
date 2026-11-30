@@ -53,7 +53,7 @@ export function Services({
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative overflow-hidden border-t border-brand-black/10 bg-brand-grey py-14 text-brand-black sm:py-18 lg:py-22"
+      className="relative overflow-hidden bg-brand-grey py-14 text-brand-black sm:py-18 lg:py-22"
     >
       {/* Subtle radial depth matching Hero surface */}
       <div

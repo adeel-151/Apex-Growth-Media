@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { CapabilitiesMarquee } from './components/CapabilitiesMarquee'
 import { ContactCTA } from './components/ContactCTA'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
@@ -11,15 +12,15 @@ import { useActiveSection } from './hooks/useActiveSection'
 /**
  * Root Application Component
  *
- * Orchestrates the landing page sections (Navigation, Hero, Services,
- * Process, Contact/CTA, Footer) using semantic HTML landmarks and shared
- * interaction state between Services, Process, and the Contact inquiry form.
+ * Orchestrates the landing page sections (Navigation, Hero, Scroll-Revealed
+ * Capabilities Ticker, Services, Process, Contact/CTA, Footer) using semantic
+ * HTML landmarks and shared state across interactive flows.
  */
 function App() {
   const sectionIds = useMemo(() => NAV_LINKS.map((link) => link.id), [])
   const activeSection = useActiveSection(sectionIds)
 
-  // Shared state connecting Hero/Services/Process/Footer actions to Contact & Filter controls
+  // Shared state connecting Marquee/Services/Process/Footer actions to Contact & Filters
   const [activeCategory, setActiveCategory] = useState('all')
   const [selectedService, setSelectedService] = useState('')
 
@@ -28,7 +29,9 @@ function App() {
       <Navbar activeSection={activeSection} />
 
       <main id="main-content" className="flex-1">
-        <Hero onExploreCategory={setActiveCategory} />
+        <Hero />
+
+        <CapabilitiesMarquee onExploreCategory={setActiveCategory} />
 
         <Services
           activeCategory={activeCategory}
