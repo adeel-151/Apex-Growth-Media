@@ -6,14 +6,19 @@ import { useEffect, useRef, useState } from 'react'
  * reliably in both scroll directions.
  *
  * @param {string[]} sectionIds - Ordered list of DOM section IDs to observe.
+ * @param {boolean} enabled - Re-attaches observers when returning to the landing view.
  * @returns {string} The currently active section ID.
  */
-export function useActiveSection(sectionIds) {
+export function useActiveSection(sectionIds, enabled = true) {
   const [activeId, setActiveId] = useState(sectionIds[0] ?? '')
   const ratiosRef = useRef(new Map())
 
   useEffect(() => {
-    if (!sectionIds.length || typeof IntersectionObserver === 'undefined') {
+    if (
+      !enabled ||
+      !sectionIds.length ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
       return undefined
     }
 
@@ -56,7 +61,7 @@ export function useActiveSection(sectionIds) {
     })
 
     return () => observer.disconnect()
-  }, [sectionIds])
+  }, [sectionIds, enabled])
 
   return activeId
 }

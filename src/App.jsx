@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { CapabilitiesMarquee } from './components/CapabilitiesMarquee'
 import { ContactCTA } from './components/ContactCTA'
 import { Footer } from './components/Footer'
@@ -26,15 +26,25 @@ function getServiceIdFromHash() {
  * pages (#service/:id) with browser back/forward support and shared state.
  */
 function App() {
-  const sectionIds = useMemo(() => NAV_LINKS.map((link) => link.id), [])
-  const observedActiveSection = useActiveSection(sectionIds)
+  const initialServiceId = getServiceIdFromHash()
+  const initialService = initialServiceId
+    ? SERVICES.find((service) => service.id === initialServiceId)
+    : null
 
   const [isLoaded, setIsLoaded] = useState(false)
-  const [activeServicePageId, setActiveServicePageId] = useState(
-    getServiceIdFromHash,
-  )
+  const [activeServicePageId, setActiveServicePageId] =
+    useState(initialServiceId)
   const [activeCategory, setActiveCategory] = useState('all')
-  const [selectedService, setSelectedService] = useState('')
+  const [selectedService, setSelectedService] = useState(
+    initialService ? initialService.title : '',
+  )
+  const pendingScrollIdRef = useRef(null)
+
+  const sectionIds = useMemo(() => NAV_LINKS.map((link) => link.id), [])
+  const observedActiveSection = useActiveSection(
+    sectionIds,
+    !activeServicePageId,
+  )
 
   // Keep React view synchronized when user uses browser Back/Forward
   useEffect(() => {
@@ -42,6 +52,8 @@ function App() {
       const nextServiceId = getServiceIdFromHash()
       setActiveServicePageId(nextServiceId)
       if (nextServiceId) {
+        const target = SERVICES.find((service) => service.id === nextServiceId)
+        if (target) setSelectedService(target.title)
         window.scrollTo({ top: 0, behavior: 'smooth' })
       }
     }
@@ -53,7 +65,23 @@ function App() {
     }
   }, [])
 
+  // Perform pending section scroll after landing sections mount
+  useEffect(() => {
+    if (!activeServicePageId && pendingScrollIdRef.current) {
+      const targetId = pendingScrollIdRef.current
+      pendingScrollIdRef.current = null
+      const el = document.getElementById(targetId)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' })
+      }
+    }
+  }, [activeServicePageId])
+
   const handleOpenService = (serviceId) => {
+    const target = SERVICES.find((service) => service.id === serviceId)
+    if (target) {
+      setSelectedService(target.title)
+    }
     setActiveServicePageId(serviceId)
     window.history.pushState(null, '', `#service/${serviceId}`)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -61,12 +89,9 @@ function App() {
 
   const handleNavigateSection = (sectionId) => {
     if (activeServicePageId && sectionId !== 'contact') {
+      pendingScrollIdRef.current = sectionId
       setActiveServicePageId(null)
       window.history.pushState(null, '', `#${sectionId}`)
-      window.requestAnimationFrame(() => {
-        const el = document.getElementById(sectionId)
-        if (el) el.scrollIntoView({ behavior: 'smooth' })
-      })
       return
     }
 
@@ -111,7 +136,7 @@ function App() {
             />
 
             <ContactCTA
-              selectedService={selectedService || activeDetailService.title}
+              selectedService={selectedService}
               onSelectService={setSelectedService}
             />
           </>
