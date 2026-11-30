@@ -9,11 +9,7 @@ import {
   ShieldCheck,
   Smartphone,
 } from 'lucide-react'
-import {
-  DELIVERY_STEPS,
-  SERVICE_CATEGORIES,
-  SERVICES,
-} from '../data/services'
+import { SERVICE_CATEGORIES, SERVICES } from '../data/services'
 
 const SERVICE_ICONS = {
   palette: Palette,
@@ -34,7 +30,6 @@ const SERVICE_ICONS = {
  *  - Pill-shaped discipline filter control
  *  - Elevated floating cards (1 -> 2 -> 4 columns) with dark icon boxes,
  *    progressive dot-listed deliverables, and circular arrow inquiry triggers
- *  - Floating 3-step delivery workflow strip (#process)
  */
 export function Services({
   activeCategory,
@@ -203,43 +198,6 @@ export function Services({
               </article>
             )
           })}
-        </div>
-
-        {/* Agency Delivery Workflow Strip (#process) */}
-        <div
-          id="process"
-          className="mt-12 scroll-mt-20 border-t border-brand-black/10 pt-10"
-        >
-          <p className="text-center text-[11px] font-semibold tracking-[0.14em] text-brand-black/55 uppercase">
-            How We Deliver — From Vision to Launch
-          </p>
-
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
-            {DELIVERY_STEPS.map((item, index) => (
-              <div
-                key={item.step}
-                className="flex items-start gap-4 rounded-2xl border border-brand-black/10 bg-brand-grey p-5 shadow-[0_14px_34px_-16px_rgba(35,31,32,0.14)]"
-              >
-                <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold tracking-wider ${
-                    index === 0
-                      ? 'bg-brand-teal text-brand-black'
-                      : 'bg-brand-black text-brand-teal'
-                  }`}
-                >
-                  {item.step}
-                </span>
-                <div>
-                  <h3 className="font-display text-base font-semibold tracking-[-0.02em] text-brand-black">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-brand-black/70 sm:text-sm">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

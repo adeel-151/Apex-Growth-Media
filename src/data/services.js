@@ -1,7 +1,7 @@
 /**
  * Structured content and domain data for the Apex Growth Media landing page.
  * Keeping copy and service lists centralized makes updates clean and consistent
- * across Navigation, Services, Contact CTA, and Footer sections.
+ * across Navigation, Services, Process, Contact CTA, and Footer sections.
  */
 
 export const BRAND = {
@@ -112,23 +112,120 @@ export const SERVICES = [
   },
 ]
 
-export const DELIVERY_STEPS = [
+/**
+ * Detailed 4-phase agency delivery roadmap driving the interactive Process section.
+ */
+export const PROCESS_PHASES = [
   {
+    id: 'discover',
     step: '01',
-    title: 'Discover & Strategize',
-    description:
-      'We clarify your audience, creative direction, and technical requirements before writing a single line of code.',
+    shortTitle: 'Discovery & Strategy',
+    phaseTag: 'Phase 01 • Foundation',
+    duration: 'Days 1–3',
+    progress: 25,
+    icon: 'compass',
+    headline: 'Clarify Your Vision, Audience & Technical Roadmap',
+    summary:
+      'Before a single pixel or line of code is created, we audit your market, map customer journeys, and lock down a transparent execution plan. Every stakeholder knows the exact milestones, priorities, and KPIs from day one.',
+    deliverables: [
+      {
+        title: 'Brand & Market Audit',
+        detail: 'Positioning analysis, competitor benchmarks, and audience insights.',
+      },
+      {
+        title: 'Technical & SEO Architecture',
+        detail: 'Information hierarchy, keyword mapping, and platform stack selection.',
+      },
+      {
+        title: 'Sprint Scope & Timeline',
+        detail: 'Clear milestone calendar with transparent deliverables and sign-offs.',
+      },
+    ],
+    servicesInvolved: ['Digital Marketing', 'SEO', 'UI/UX Designing'],
+    clientOutcome: 'Approved Strategy Blueprint & Sprint Plan',
   },
   {
+    id: 'design',
     step: '02',
-    title: 'Design & Engineer',
-    description:
-      'Visual creatives, UX architects, and developers collaborate in unified sprints for cohesive execution.',
+    shortTitle: 'Creative & UI/UX',
+    phaseTag: 'Phase 02 • Visual Systems',
+    duration: 'Days 4–9',
+    progress: 50,
+    icon: 'penTool',
+    headline: 'Craft Visual Identity, Motion Stories & User Flows',
+    summary:
+      'Our graphic designers, video editors, and UI/UX architects work side by side so your visual brand and digital product feel unmistakably unified. You review clickable prototypes and creative cuts early before engineering begins.',
+    deliverables: [
+      {
+        title: 'Brand Visuals & Asset Kit',
+        detail: 'Cohesive typography, graphics, and campaign-ready creative templates.',
+      },
+      {
+        title: 'Interactive UI/UX Prototypes',
+        detail: 'High-fidelity responsive wireframes, component tokens, and user flows.',
+      },
+      {
+        title: 'Motion & Video Cuts',
+        detail: 'Storyboards, pacing edits, and brand video assets for launch campaigns.',
+      },
+    ],
+    servicesInvolved: ['Graphic Designing', 'Video Editing', 'UI/UX Designing'],
+    clientOutcome: 'Signed-Off Prototype & Creative Direction',
   },
   {
+    id: 'build',
     step: '03',
-    title: 'Test, Launch & Scale',
-    description:
-      'Every deliverable passes thorough QA testing before launching into SEO and performance-driven growth campaigns.',
+    shortTitle: 'Engineering & QA',
+    phaseTag: 'Phase 03 • Build & Verify',
+    duration: 'Days 10–18',
+    progress: 75,
+    icon: 'code2',
+    headline: 'Clean Semantic Code Validated Across Every Device',
+    summary:
+      'Developers translate approved designs into fast, maintainable web and mobile builds while QA engineers run structured functional, responsive, and cross-browser testing in parallel—catching edge cases before launch.',
+    deliverables: [
+      {
+        title: 'Responsive Web & App Build',
+        detail: 'Accessible semantic markup, modular components, and smooth interactions.',
+      },
+      {
+        title: 'Comprehensive Software Testing',
+        detail: 'Cross-device responsiveness, form validation, and edge-case QA checks.',
+      },
+      {
+        title: 'Speed & Core Vitals Optimization',
+        detail: 'Asset optimization, clean bundling, and lighthouse performance tuning.',
+      },
+    ],
+    servicesInvolved: ['Web Development', 'App Development', 'Software Testing'],
+    clientOutcome: 'Production-Ready, Zero-Defect Build',
+  },
+  {
+    id: 'launch',
+    step: '04',
+    shortTitle: 'Launch & Scale',
+    phaseTag: 'Phase 04 • Growth Engine',
+    duration: 'Launch & Beyond',
+    progress: 100,
+    icon: 'rocket',
+    headline: 'Go Live with Search Authority & Measurable Momentum',
+    summary:
+      'Launch is the starting line. We handle smooth deployment, technical SEO indexing, and full-funnel marketing activation—continuously refining campaigns and product metrics so your vision compounds into long-term growth.',
+    deliverables: [
+      {
+        title: 'Zero-Downtime Deployment',
+        detail: 'Production release, analytics verification, and post-launch monitoring.',
+      },
+      {
+        title: 'Technical SEO Activation',
+        detail: 'Metadata, semantic indexing, search console tracking, and crawl health.',
+      },
+      {
+        title: 'Multichannel Growth Campaigns',
+        detail: 'Targeted paid and organic creatives driving qualified conversions.',
+      },
+    ],
+    servicesInvolved: ['SEO', 'Digital Marketing', 'Web Development'],
+    clientOutcome: 'Live Product + Compounding Organic & Paid Growth',
   },
 ]
