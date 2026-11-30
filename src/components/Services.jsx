@@ -67,7 +67,7 @@ export function Services({
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative overflow-hidden bg-brand-grey py-16 text-brand-black sm:py-20 lg:py-24"
+      className="relative overflow-x-clip bg-brand-grey py-16 text-brand-black sm:py-20 lg:py-24"
     >
       {/* Subtle radial depth matching Hero surface */}
       <div
@@ -112,7 +112,7 @@ export function Services({
           <div
             role="group"
             aria-label="Filter services by discipline"
-            className="inline-flex flex-wrap items-center gap-1 self-start rounded-full border border-brand-black/10 bg-brand-grey p-1.5 shadow-[0_10px_28px_-12px_rgba(35,31,32,0.16)] lg:self-auto"
+            className="inline-flex w-full flex-wrap items-center gap-1 self-start rounded-2xl border border-brand-black/10 bg-brand-grey p-1.5 shadow-[0_10px_28px_-12px_rgba(35,31,32,0.16)] sm:w-auto sm:rounded-full lg:self-auto"
           >
             {SERVICE_CATEGORIES.map((category) => {
               const isSelected = activeCategory === category.id

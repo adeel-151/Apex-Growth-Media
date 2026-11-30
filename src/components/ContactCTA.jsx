@@ -139,7 +139,7 @@ export function ContactCTA({ selectedService, onSelectService }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden bg-brand-grey py-16 text-brand-black sm:py-20 lg:py-24"
+      className="relative overflow-x-clip bg-brand-grey py-16 text-brand-black sm:py-20 lg:py-24"
     >
       {/* Subtle radial depth wash matching Hero & Services */}
       <div
@@ -230,21 +230,21 @@ export function ContactCTA({ selectedService, onSelectService }) {
                 </div>
 
                 {/* Live Service & Schedule Grid */}
-                <div className="grid grid-cols-2 gap-3 border-y border-brand-grey/15 py-4">
-                  <div>
+                <div className="grid grid-cols-1 gap-3 border-y border-brand-grey/15 py-4 sm:grid-cols-2">
+                  <div className="min-w-0">
                     <p className="text-[10px] font-bold tracking-[0.14em] text-brand-grey/50 uppercase">
                       Service Focus
                     </p>
-                    <p className="mt-1 text-xs font-semibold text-brand-teal sm:text-sm">
+                    <p className="mt-1 break-words text-xs font-semibold text-brand-teal sm:text-sm">
                       {activeServiceLabel}
                     </p>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] font-bold tracking-[0.14em] text-brand-grey/50 uppercase">
                       {mode === 'call' ? 'Call Slot' : 'Target Timeline'}
                     </p>
-                    <p className="mt-1 text-xs font-semibold text-brand-grey sm:text-sm">
+                    <p className="mt-1 break-words text-xs font-semibold text-brand-grey sm:text-sm">
                       {mode === 'call'
                         ? `${callDay} • ${callWindow}`
                         : timeline}

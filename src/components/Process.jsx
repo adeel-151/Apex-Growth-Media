@@ -60,7 +60,7 @@ export function Process({ onSelectService }) {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative overflow-hidden border-y-2 border-brand-teal/70 bg-brand-black py-16 text-brand-grey sm:py-20 lg:py-24"
+      className="relative overflow-x-clip border-y-2 border-brand-teal/70 bg-brand-black py-16 text-brand-grey sm:py-20 lg:py-24"
     >
       {/* Subtle Teal radial atmosphere on dark charcoal */}
       <div

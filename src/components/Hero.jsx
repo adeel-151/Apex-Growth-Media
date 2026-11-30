@@ -41,7 +41,7 @@ export function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-brand-grey py-10 sm:py-14 lg:flex lg:min-h-[calc(100svh-3.75rem)] lg:items-center lg:py-12"
+      className="relative overflow-x-clip bg-brand-grey py-10 sm:py-14 lg:flex lg:min-h-[calc(100svh-3.75rem)] lg:items-center lg:py-12"
     >
       {/* Ultra-subtle radial depth wash using only brand black at very low opacity */}
       <div
@@ -105,7 +105,7 @@ export function Hero() {
 
             {/* Bottom-Left Studio Proof Row */}
             <div className="mt-8 flex items-center gap-3.5">
-              <div className="flex -space-x-2.5" aria-hidden="true">
+              <div className="flex shrink-0 -space-x-2.5" aria-hidden="true">
                 {BADGE_ICONS.map(({ Icon, bg }, index) => (
                   <span
                     key={index}
@@ -116,7 +116,7 @@ export function Hero() {
                 ))}
               </div>
 
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
                   <span className="inline-flex items-center gap-0.5" aria-hidden="true">
                     {[...Array(5)].map((_, idx) => (

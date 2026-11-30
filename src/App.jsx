@@ -4,6 +4,7 @@ import { ContactCTA } from './components/ContactCTA'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
+import { PageLoader } from './components/PageLoader'
 import { Process } from './components/Process'
 import { ServiceDetailsPage } from './components/ServiceDetailsPage'
 import { Services } from './components/Services'
@@ -28,6 +29,7 @@ function App() {
   const sectionIds = useMemo(() => NAV_LINKS.map((link) => link.id), [])
   const observedActiveSection = useActiveSection(sectionIds)
 
+  const [isLoaded, setIsLoaded] = useState(false)
   const [activeServicePageId, setActiveServicePageId] = useState(
     getServiceIdFromHash,
   )
@@ -90,6 +92,8 @@ function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-brand-grey text-brand-black">
+      {!isLoaded && <PageLoader onDone={() => setIsLoaded(true)} />}
+
       <Navbar
         activeSection={activeSection}
         onNavigateSection={handleNavigateSection}

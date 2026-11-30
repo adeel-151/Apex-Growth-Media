@@ -296,7 +296,7 @@ export function Footer({ onOpenService, onNavigateSection }) {
           aria-hidden="true"
           className="mt-14 overflow-hidden border-t border-brand-grey/10 pt-8 select-none"
         >
-          <p className="text-center font-display text-3xl font-bold tracking-[0.12em] text-brand-grey/[0.06] uppercase sm:text-5xl md:text-6xl lg:text-[5.25rem]">
+          <p className="text-center font-display text-2xl font-bold tracking-[0.08em] text-brand-grey/[0.06] uppercase sm:text-5xl sm:tracking-[0.12em] md:text-6xl lg:text-[5.25rem]">
             Apex Growth Media
           </p>
         </div>

@@ -39,7 +39,7 @@
     min-height: 100svh;
     background-color: #E9E9E9;
     color: #231F20;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,
@@ -117,5 +117,33 @@
   .animate-marquee-rtl {
     animation: none;
     transform: translate3d(-25%, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   Preloader Geometric Emblem Entrance
+   ========================================================================== */
+@keyframes loader-part-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-loader-part {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loader-part-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-loader-part {
+    opacity: 1;
+    animation: none;
   }
 }
