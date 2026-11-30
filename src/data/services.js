@@ -620,6 +620,8 @@ export const PROCESS_PHASES = [
     duration: 'Days 1–3',
     progress: 25,
     icon: 'compass',
+    image: 'https://cdn.stocksnap.io/img-thumbs/960w/GVUWVKUHZE.jpg',
+    imageAlt: 'Team collaborating around conference table with laptops during project discovery',
     headline: 'Clarify Your Vision, Audience & Technical Roadmap',
     summary:
       'Before a single pixel or line of code is created, we audit your market, map customer journeys, and lock down a transparent execution plan. Every stakeholder knows the exact milestones, priorities, and KPIs from day one.',
@@ -648,6 +650,8 @@ export const PROCESS_PHASES = [
     duration: 'Days 4–9',
     progress: 50,
     icon: 'penTool',
+    image: 'https://cdn.stocksnap.io/img-thumbs/960w/42H3JH8QI5.jpg',
+    imageAlt: 'Designer working on laptop over wireframe blueprints and smartphone mockup',
     headline: 'Craft Visual Identity, Motion Stories & User Flows',
     summary:
       'Our graphic designers, video editors, and UI/UX architects work side by side so your visual brand and digital product feel unmistakably unified. You review clickable prototypes and creative cuts early before engineering begins.',
@@ -676,6 +680,8 @@ export const PROCESS_PHASES = [
     duration: 'Days 10–18',
     progress: 75,
     icon: 'code2',
+    image: 'https://cdn.stocksnap.io/img-thumbs/960w/BKWZJHXR57.jpg',
+    imageAlt: 'Clean frontend and application source code displayed on developer monitor',
     headline: 'Clean Semantic Code Validated Across Every Device',
     summary:
       'Developers translate approved designs into fast, maintainable web and mobile builds while QA engineers run structured functional, responsive, and cross-browser testing in parallel—catching edge cases before launch.',
@@ -704,6 +710,8 @@ export const PROCESS_PHASES = [
     duration: 'Launch & Beyond',
     progress: 100,
     icon: 'rocket',
+    image: 'https://cdn.stocksnap.io/img-thumbs/960w/JVSII4KCCK.jpg',
+    imageAlt: 'Laptop and mobile device showing upward SEO and traffic analytics growth',
     headline: 'Go Live with Search Authority & Measurable Momentum',
     summary:
       'Launch is the starting line. We handle smooth deployment, technical SEO indexing, and full-funnel marketing activation—continuously refining campaigns and product metrics so your vision compounds into long-term growth.',
