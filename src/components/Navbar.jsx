@@ -53,7 +53,7 @@ export function Navbar({ activeSection }) {
         Skip to main content
       </a>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8">
         {/* Left: Brand Logo */}
         <a
           href="#hero"

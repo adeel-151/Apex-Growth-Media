@@ -75,7 +75,7 @@ export function Hero({ onExploreCategory }) {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-brand-grey pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20"
+      className="relative overflow-hidden bg-brand-grey pt-4 pb-10 sm:pt-6 sm:pb-12 lg:pt-5 lg:pb-10"
     >
       {/* Ultra-subtle radial depth wash using only brand black at very low opacity */}
       <div
@@ -85,7 +85,7 @@ export function Hero({ onExploreCategory }) {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Main 3-Column Editorial Hero Grid */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
+        <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-6">
           {/* LEFT COLUMN: Pill Eyebrow, Tagline H1, Capsule CTA, Proof Row */}
           <div className="relative z-10 lg:col-span-4">
             {/* Two-part Brand Pill Tag */}
@@ -100,7 +100,7 @@ export function Hero({ onExploreCategory }) {
 
             <h1
               id="hero-heading"
-              className="mt-6 font-display text-4xl leading-[1.06] font-medium tracking-[-0.035em] text-brand-black sm:text-5xl xl:text-[3.35rem]"
+              className="mt-4 font-display text-4xl leading-[1.05] font-medium tracking-[-0.035em] text-brand-black sm:text-5xl xl:text-[3.2rem]"
             >
               Where Vision Becomes{' '}
               <span className="relative z-10 inline-block font-semibold">
@@ -112,13 +112,13 @@ export function Hero({ onExploreCategory }) {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-brand-black/75 sm:text-[15px]">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-brand-black/75 sm:text-[15px]">
               Creative storytelling, performance marketing, intuitive UI/UX, and
               reliable web &amp; mobile engineering—built together under one roof.
             </p>
 
             {/* Primary Dual-Tone Capsule CTA + Secondary Link */}
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
                 className="group inline-flex items-center gap-3.5 rounded-full bg-brand-black py-1.5 pr-1.5 pl-6 text-sm font-medium text-brand-grey shadow-[0_14px_28px_-10px_rgba(35,31,32,0.42)] transition-all duration-200 hover:-translate-y-0.5"
@@ -138,7 +138,7 @@ export function Hero({ onExploreCategory }) {
             </div>
 
             {/* Bottom-Left Studio Proof Row */}
-            <div className="mt-9 flex items-center gap-3.5">
+            <div className="mt-6 flex items-center gap-3.5">
               <div className="flex -space-x-2.5" aria-hidden="true">
                 {BADGE_ICONS.map(({ Icon, bg }, index) => (
                   <span
@@ -176,13 +176,13 @@ export function Hero({ onExploreCategory }) {
             {/* Soft radial teal ambient glow behind the temple circuitry */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute h-64 w-64 rounded-full bg-brand-teal/15 blur-3xl"
+              className="pointer-events-none absolute h-56 w-56 rounded-full bg-brand-teal/15 blur-3xl"
             />
-            <div className="relative w-full max-w-[360px] sm:max-w-[420px] lg:max-w-none">
+            <div className="relative w-full max-w-[330px] sm:max-w-[370px] lg:max-w-[385px]">
               <img
                 src={heroPortrait}
                 alt="Apex Growth Media creative and digital engineering visual"
-                className="mx-auto block h-auto w-full object-contain brightness-[1.026] select-none"
+                className="mx-auto block h-[300px] w-full object-cover object-center brightness-[1.026] select-none sm:h-[340px] lg:h-[355px]"
                 style={{
                   maskImage:
                     'radial-gradient(ellipse 74% 78% at 50% 48%, #000 50%, transparent 92%)',
@@ -196,13 +196,13 @@ export function Hero({ onExploreCategory }) {
           {/* RIGHT COLUMN: Floating Status Card, Fading List, Metric Card & Statement */}
           <div className="relative z-10 flex flex-col lg:col-span-4 lg:pl-4">
             {/* Floating Studio Status Card */}
-            <div className="rounded-2xl border border-brand-black/10 bg-brand-grey p-3.5 shadow-[0_18px_40px_-14px_rgba(35,31,32,0.16)]">
+            <div className="rounded-2xl border border-brand-black/10 bg-brand-grey p-3 shadow-[0_18px_40px_-14px_rgba(35,31,32,0.16)]">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-black">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-black">
                   <BrandLogo
                     variant="dark"
                     showWordmark={false}
-                    markClassName="h-5 w-auto"
+                    markClassName="h-4.5 w-auto"
                   />
                 </div>
                 <div>
@@ -219,7 +219,7 @@ export function Hero({ onExploreCategory }) {
             {/* Progressive-Fade Service Checklist */}
             <ul
               aria-label="Studio workflow highlights"
-              className="mt-4 space-y-2 pl-2.5"
+              className="mt-3 space-y-1.5 pl-2.5"
             >
               {STUDIO_STREAM.map((item) => (
                 <li
@@ -238,7 +238,7 @@ export function Hero({ onExploreCategory }) {
             </ul>
 
             {/* Floating Core Capability Metric Card */}
-            <div className="mt-5 flex items-center justify-between gap-4 rounded-2xl border border-brand-black/10 bg-brand-grey px-5 py-4 shadow-[0_18px_40px_-14px_rgba(35,31,32,0.16)]">
+            <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-brand-black/10 bg-brand-grey px-5 py-3.5 shadow-[0_18px_40px_-14px_rgba(35,31,32,0.16)]">
               <div>
                 <p className="text-xs font-medium text-brand-black/65">
                   Delivery Focus
@@ -248,7 +248,7 @@ export function Hero({ onExploreCategory }) {
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-display text-2xl font-semibold tracking-tight text-brand-black sm:text-[1.75rem]">
+                <p className="font-display text-2xl font-semibold tracking-tight text-brand-black">
                   100%
                 </p>
                 <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-black/75">
@@ -262,13 +262,13 @@ export function Hero({ onExploreCategory }) {
             </div>
 
             {/* Editorial Closing Statement */}
-            <div className="mt-6">
-              <p className="font-display text-2xl leading-[1.12] font-medium tracking-[-0.03em] text-brand-black sm:text-[1.75rem]">
+            <div className="mt-4">
+              <p className="font-display text-2xl leading-[1.12] font-medium tracking-[-0.03em] text-brand-black">
                 Your Brand
                 <br />
                 Built for Growth.
               </p>
-              <p className="mt-1.5 text-xs font-medium text-brand-black/60">
+              <p className="mt-1 text-xs font-medium text-brand-black/60">
                 Design. Code. Strategy.
               </p>
             </div>
@@ -276,12 +276,12 @@ export function Hero({ onExploreCategory }) {
         </div>
 
         {/* Bottom Capability Strip (mirrors bottom trusted-cards row) */}
-        <div className="mt-12 border-t border-brand-black/10 pt-8 lg:mt-14">
+        <div className="mt-6 border-t border-brand-black/10 pt-5 lg:mt-6">
           <p className="text-center text-[11px] font-semibold tracking-[0.14em] text-brand-black/55 uppercase">
             End-to-End Digital Capabilities
           </p>
 
-          <div className="mx-auto mt-4 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <div className="mx-auto mt-3 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {HERO_PILLARS.map((pillar) => {
               const Icon = pillar.icon
               return (
@@ -289,7 +289,7 @@ export function Hero({ onExploreCategory }) {
                   key={pillar.title}
                   type="button"
                   onClick={() => handlePillarJump(pillar.category)}
-                  className="group flex items-center justify-center gap-2.5 rounded-xl border border-brand-black/10 bg-brand-grey px-4 py-3 text-xs font-semibold text-brand-black/80 shadow-[0_8px_22px_-12px_rgba(35,31,32,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-teal hover:text-brand-black sm:text-sm"
+                  className="group flex items-center justify-center gap-2.5 rounded-xl border border-brand-black/10 bg-brand-grey px-4 py-2.5 text-xs font-semibold text-brand-black/80 shadow-[0_8px_22px_-12px_rgba(35,31,32,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-teal hover:text-brand-black sm:text-sm"
                 >
                   <Icon
                     className="h-4 w-4 shrink-0 text-brand-black/70 transition-colors group-hover:text-brand-teal"
