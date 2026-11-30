@@ -95,7 +95,7 @@ export function ContactCTA({ selectedService, onSelectService }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bg-apex-grid bg-brand-grey py-16 sm:py-20 lg:py-28"
+      className="border-t border-brand-black/10 bg-brand-grey py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-brand-black/20 shadow-[0_24px_60px_-20px_rgba(35,31,32,0.22)] lg:grid-cols-12">
