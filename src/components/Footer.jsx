@@ -24,9 +24,9 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  *  3. Oversized architectural Apex Growth Media watermark strip
  *  4. Copyright, brand tagline, and smooth Back-to-Top pill
  */
-export function Footer({ onSelectService }) {
+export function Footer({ onOpenService, onNavigateSection }) {
   const [newsletterEmail, setNewsletterEmail] = useState('')
-  const [newsletterStatus, setNewsletterStatus] = useState('idle') // 'idle' | 'error' | 'subscribed'
+  const [newsletterStatus, setNewsletterStatus] = useState('idle')
 
   const creativeServices = SERVICES.filter(
     (service) => service.category === 'creative',
@@ -35,12 +35,9 @@ export function Footer({ onSelectService }) {
     (service) => service.category === 'engineering',
   )
 
-  const handleServiceClick = (serviceTitle) => {
-    onSelectService(serviceTitle)
-    const contactEl = document.getElementById('contact')
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' })
-    }
+  const handleNavClick = (event, sectionId) => {
+    event.preventDefault()
+    onNavigateSection(sectionId)
   }
 
   const handleNewsletterSubmit = (event) => {
@@ -77,6 +74,7 @@ export function Footer({ onSelectService }) {
             <div className="flex flex-wrap items-center gap-3.5">
               <a
                 href="#contact"
+                onClick={(event) => handleNavClick(event, 'contact')}
                 className="group inline-flex items-center gap-3 rounded-full bg-brand-teal py-1.5 pr-1.5 pl-5 text-sm font-semibold text-brand-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-grey"
               >
                 <span>Start a Project</span>
@@ -87,6 +85,7 @@ export function Footer({ onSelectService }) {
 
               <a
                 href="#services"
+                onClick={(event) => handleNavClick(event, 'services')}
                 className="rounded-full border border-brand-grey/25 px-5 py-2.5 text-sm font-medium text-brand-grey transition-colors hover:border-brand-teal hover:text-brand-teal"
               >
                 Explore 8 Services
@@ -101,6 +100,7 @@ export function Footer({ onSelectService }) {
           <div className="sm:col-span-2 lg:col-span-4">
             <a
               href="#hero"
+              onClick={(event) => handleNavClick(event, 'hero')}
               aria-label="Apex Growth Media — Back to top"
               className="inline-block rounded-md transition-opacity hover:opacity-85"
             >
@@ -188,6 +188,7 @@ export function Footer({ onSelectService }) {
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
+                    onClick={(event) => handleNavClick(event, link.id)}
                     className="text-brand-grey/75 transition-colors hover:text-brand-teal"
                   >
                     {link.label}
@@ -197,6 +198,7 @@ export function Footer({ onSelectService }) {
               <li>
                 <a
                   href="#contact"
+                  onClick={(event) => handleNavClick(event, 'contact')}
                   className="font-medium text-brand-teal transition-colors hover:text-brand-grey"
                 >
                   Request Proposal
@@ -205,7 +207,7 @@ export function Footer({ onSelectService }) {
             </ul>
           </div>
 
-          {/* Column 3: Creative & Growth Services */}
+          {/* Column 3: Creative & Growth Services (opens Service Details page) */}
           <div className="lg:col-span-2">
             <h3 className="text-[11px] font-bold tracking-[0.14em] text-brand-teal uppercase">
               Creative &amp; Growth
@@ -215,7 +217,7 @@ export function Footer({ onSelectService }) {
                 <li key={service.id}>
                   <button
                     type="button"
-                    onClick={() => handleServiceClick(service.title)}
+                    onClick={() => onOpenService(service.id)}
                     className="text-left text-brand-grey/75 transition-colors hover:text-brand-teal"
                   >
                     {service.title}
@@ -225,7 +227,7 @@ export function Footer({ onSelectService }) {
             </ul>
           </div>
 
-          {/* Column 4: Design & Engineering Services */}
+          {/* Column 4: Design & Engineering Services (opens Service Details page) */}
           <div className="lg:col-span-2">
             <h3 className="text-[11px] font-bold tracking-[0.14em] text-brand-teal uppercase">
               Design &amp; Tech
@@ -235,7 +237,7 @@ export function Footer({ onSelectService }) {
                 <li key={service.id}>
                   <button
                     type="button"
-                    onClick={() => handleServiceClick(service.title)}
+                    onClick={() => onOpenService(service.id)}
                     className="text-left text-brand-grey/75 transition-colors hover:text-brand-teal"
                   >
                     {service.title}
@@ -255,6 +257,7 @@ export function Footer({ onSelectService }) {
                 <li key={phase.id}>
                   <a
                     href="#process"
+                    onClick={(event) => handleNavClick(event, 'process')}
                     className="inline-flex items-center gap-2 text-brand-grey/75 transition-colors hover:text-brand-teal"
                   >
                     <span className="font-semibold text-brand-teal">
@@ -308,6 +311,7 @@ export function Footer({ onSelectService }) {
 
           <a
             href="#hero"
+            onClick={(event) => handleNavClick(event, 'hero')}
             className="inline-flex items-center gap-2 rounded-full border border-brand-grey/20 bg-brand-grey/[0.04] px-4 py-2 text-xs font-medium text-brand-grey transition-colors hover:border-brand-teal hover:text-brand-teal"
           >
             Back to Top

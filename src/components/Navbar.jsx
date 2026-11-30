@@ -5,9 +5,10 @@ import { BrandLogo } from './BrandLogo'
 
 /**
  * Sticky responsive navigation bar styled with centered links and a pill CTA
- * matching the clean editorial header layout, with accessible mobile menu drawer.
+ * matching the clean editorial header layout, supporting both landing sections
+ * and returning cleanly from Service Details pages.
  */
-export function Navbar({ activeSection }) {
+export function Navbar({ activeSection, onNavigateSection }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
@@ -33,8 +34,10 @@ export function Navbar({ activeSection }) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isMobileMenuOpen])
 
-  const handleLinkClick = () => {
+  const handleNavClick = (event, sectionId) => {
+    event.preventDefault()
     setIsMobileMenuOpen(false)
+    onNavigateSection(sectionId)
   }
 
   return (
@@ -57,7 +60,7 @@ export function Navbar({ activeSection }) {
         {/* Left: Brand Logo */}
         <a
           href="#hero"
-          onClick={handleLinkClick}
+          onClick={(event) => handleNavClick(event, 'hero')}
           className="rounded-md transition-opacity hover:opacity-85"
           aria-label="Apex Growth Media — Back to top"
         >
@@ -76,6 +79,7 @@ export function Navbar({ activeSection }) {
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
+                    onClick={(event) => handleNavClick(event, link.id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={`relative py-1 text-sm font-medium tracking-[-0.01em] transition-colors ${
                       isActive
@@ -101,6 +105,7 @@ export function Navbar({ activeSection }) {
         <div className="hidden items-center md:flex">
           <a
             href="#contact"
+            onClick={(event) => handleNavClick(event, 'contact')}
             className="inline-flex items-center justify-center rounded-full bg-brand-black px-5 py-2.5 text-sm font-medium text-brand-grey transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-teal hover:text-brand-black"
           >
             Start a Project
@@ -138,7 +143,7 @@ export function Navbar({ activeSection }) {
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
-                    onClick={handleLinkClick}
+                    onClick={(event) => handleNavClick(event, link.id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                       isActive
@@ -162,7 +167,7 @@ export function Navbar({ activeSection }) {
           <div className="mt-4 border-t border-brand-grey/15 pt-4">
             <a
               href="#contact"
-              onClick={handleLinkClick}
+              onClick={(event) => handleNavClick(event, 'contact')}
               className="flex w-full items-center justify-center rounded-full bg-brand-teal px-5 py-3 text-sm font-semibold text-brand-black transition-opacity hover:opacity-90"
             >
               Start a Project
